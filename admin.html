@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Absensi Web3 PRO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="laser-bg"></div>
+  <div class="container">
+    <h1>📊 Data Absensi Kelas</h1>
+    <table border="1" id="tabelAbsensi">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Tanggal</th>
+          <th>Waktu</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button id="hapusData">🗑️ Hapus Semua Data</button>
+    <button id="logout">Keluar</button>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem("absensiData")) || [];
+    const tbody = document.querySelector("tbody");
+
+    function render() {
+      tbody.innerHTML = "";
+      data.forEach((item, i) => {
+        const row = `<tr>
+          <td>${i + 1}</td>
+          <td>${item.nama}</td>
+          <td>${item.tanggal}</td>
+          <td>${item.waktu}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+    render();
+
+    document.getElementById("hapusData").addEventListener("click", () => {
+      if (confirm("Yakin ingin menghapus semua data absensi?")) {
+        localStorage.removeItem("absensiData");
+        location.reload();
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.removeItem("loginRole");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

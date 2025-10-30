@@ -1,0 +1,158 @@
+// Elemen
+const form = document.getElementById('absensiForm');
+const tabelBody = document.querySelector('#tabelAbsensi tbody');
+const filterKelas = document.getElementById('filterKelas');
+const exportBtn = document.getElementById('exportBtn');
+const clearBtn = document.getElementById('clearBtn');
+const pesan = document.getElementById('pesan');
+
+// Ambil data dari localStorage (atau buat kosong)
+function readData() {
+  return JSON.parse(localStorage.getItem('absensi')) || [];
+}
+
+// Simpan data ke localStorage
+function saveData(data) {
+  localStorage.setItem('absensi', JSON.stringify(data));
+}
+
+// Render tabel sesuai filter
+function loadData() {
+  const data = readData();
+  const filterValue = filterKelas ? filterKelas.value : 'Semua';
+  tabelBody.innerHTML = '';
+
+  const filtered = filterValue === 'Semua' ? data : data.filter(d => d.kelas === filterValue);
+
+  if (filtered.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="5">-- Tidak ada data --</td>`;
+    tabelBody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach((d, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${escapeHtml(d.nama)}</td>
+      <td>${escapeHtml(d.kelas)}</td>
+      <td>${escapeHtml(d.keterangan)}</td>
+      <td>${escapeHtml(d.waktu)}</td>
+    `;
+    tabelBody.appendChild(tr);
+  });
+}
+
+// Simpel escape untuk HTML (hindari injeksi teks)
+function escapeHtml(text) {
+  if (!text && text !== 0) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+// Submit form: tambah data
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value.trim();
+  const kelas = document.getElementById('kelas').value;
+  const keterangan = document.getElementById('keterangan').value;
+
+  if (!nama || !kelas || !keterangan) {
+    pesan.textContent = 'Isi semua field terlebih dahulu.';
+    return;
+  }
+
+  const waktu = new Date().toLocaleString('id-ID');
+  const data = readData();
+  data.push({ nama, kelas, keterangan, waktu });
+  saveData(data);
+
+  form.reset();
+  pesan.textContent = `✅ Absensi ${nama} disimpan (${kelas})`;
+  setTimeout(() => pesan.textContent = '', 3000);
+  loadData();
+});
+
+// Filter change
+if (filterKelas) filterKelas.addEventListener('change', loadData);
+
+// Clear data
+clearBtn.addEventListener('click', () => {
+  if (!confirm('Yakin ingin menghapus semua data absensi?')) return;
+  localStorage.removeItem('absensi');
+  loadData();
+  pesan.textContent = '🗑️ Semua data telah dihapus.';
+  setTimeout(() => pesan.textContent = '', 2500);
+});
+
+// EXPORT CSV
+exportBtn.addEventListener('click', () => {
+  const data = readData();
+  const filterValue = filterKelas ? filterKelas.value : 'Semua';
+  const filtered = filterValue === 'Semua' ? data : data.filter(d => d.kelas === filterValue);
+
+  if (filtered.length === 0) {
+    alert('Tidak ada data yang bisa diexport (sesuaikan filter).');
+    return;
+  }
+
+  // Buat CSV: header + baris
+  const header = ['No', 'Nama', 'Kelas', 'Keterangan', 'Waktu'];
+  const rows = filtered.map((d, i) => [
+    i + 1,
+    d.nama,
+    d.kelas,
+    d.keterangan,
+    d.waktu
+  ]);
+
+  const csvContent = arrayToCSV([header, ...rows]);
+
+  // Nama file: absensi_<kelas|semua>_YYYYMMDD_HHMM.csv
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const datePart = `${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}`;
+  const timePart = `${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const safeKelas = (filterValue === 'Semua') ? 'semua' : filterValue.replace(/\s+/g, '_');
+  const filename = `absensi_${safeKelas}_${datePart}_${timePart}.csv`;
+
+  downloadFile(csvContent, filename, 'text/csv;charset=utf-8;');
+});
+
+// Convert array-of-arrays to CSV string (escape quotes)
+function arrayToCSV(rows) {
+  return rows.map(row => row.map(cell => {
+    if (cell === null || cell === undefined) return '';
+    const text = String(cell);
+    // escape double quotes by doubling them
+    const escaped = text.replace(/"/g, '""');
+    // if contains comma/newline/quote, wrap in quotes
+    if (/[",\n]/.test(escaped)) {
+      return `"${escaped}"`;
+    }
+    return escaped;
+  }).join(',')).join('\n');
+}
+
+// Trigger file download
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 100);
+}
+
+// init
+loadData();

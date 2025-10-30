@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absensi Kelas Web 3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="laser-bg"></div>
+  <div class="container">
+    <h1>✨ Absensi Kelas Web 3 ✨</h1>
+
+    <form id="absensiForm">
+      <input type="text" id="nama" placeholder="Nama Siswa" required />
+
+      <!-- Pilihan Kelas -->
+      <select id="kelas" required>
+        <option value="">Pilih Kelas</option>
+
+        <!-- TKJ -->
+        <optgroup label="Kelas 10 TKJ">
+          <option value="10 TKJ 1">10 TKJ 1</option>
+          <option value="10 TKJ 2">10 TKJ 2</option>
+          <option value="10 TKJ 3">10 TKJ 3</option>
+        </optgroup>
+        <optgroup label="Kelas 11 TKJ">
+          <option value="11 TKJ 1">11 TKJ 1</option>
+          <option value="11 TKJ 2">11 TKJ 2</option>
+          <option value="11 TKJ 3">11 TKJ 3</option>
+        </optgroup>
+        <optgroup label="Kelas 12 TKJ">
+          <option value="12 TKJ 1">12 TKJ 1</option>
+          <option value="12 TKJ 2">12 TKJ 2</option>
+          <option value="12 TKJ 3">12 TKJ 3</option>
+        </optgroup>
+
+        <!-- TKRO -->
+        <optgroup label="Kelas 10 TKRO">
+          <option value="10 TKRO 1">10 TKRO 1</option>
+          <option value="10 TKRO 2">10 TKRO 2</option>
+          <option value="10 TKRO 3">10 TKRO 3</option>
+        </optgroup>
+        <optgroup label="Kelas 11 TKRO">
+          <option value="11 TKRO 1">11 TKRO 1</option>
+          <option value="11 TKRO 2">11 TKRO 2</option>
+          <option value="11 TKRO 3">11 TKRO 3</option>
+        </optgroup>
+        <optgroup label="Kelas 12 TKRO">
+          <option value="12 TKRO 1">12 TKRO 1</option>
+          <option value="12 TKRO 2">12 TKRO 2</option>
+          <option value="12 TKRO 3">12 TKRO 3</option>
+        </optgroup>
+
+        <!-- Kuliner -->
+        <optgroup label="Kelas 10 Kuliner">
+          <option value="10 Kuliner 1">10 Kuliner 1</option>
+          <option value="10 Kuliner 2">10 Kuliner 2</option>
+          <option value="10 Kuliner 3">10 Kuliner 3</option>
+        </optgroup>
+        <optgroup label="Kelas 11 Kuliner">
+          <option value="11 Kuliner 1">11 Kuliner 1</option>
+          <option value="11 Kuliner 2">11 Kuliner 2</option>
+          <option value="11 Kuliner 3">11 Kuliner 3</option>
+        </optgroup>
+        <optgroup label="Kelas 12 Kuliner">
+          <option value="12 Kuliner 1">12 Kuliner 1</option>
+          <option value="12 Kuliner 2">12 Kuliner 2</option>
+          <option value="12 Kuliner 3">12 Kuliner 3</option>
+        </optgroup>
+      </select>
+
+      <select id="keterangan" required>
+        <option value="">Pilih Keterangan</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Alfa">Alfa</option>
+      </select>
+
+      <button type="submit">Simpan Absensi</button>
+    </form>
+
+    <!-- Filter & Export -->
+    <div class="controls">
+      <div class="filter">
+        <label for="filterKelas">🔍 Filter Kelas</label>
+        <select id="filterKelas">
+          <option value="Semua">Semua Kelas</option>
+          <!-- ulangi daftar kelas (singkat) -->
+          <option value="10 TKJ 1">10 TKJ 1</option>
+          <option value="10 TKJ 2">10 TKJ 2</option>
+          <option value="10 TKJ 3">10 TKJ 3</option>
+          <option value="11 TKJ 1">11 TKJ 1</option>
+          <option value="11 TKJ 2">11 TKJ 2</option>
+          <option value="11 TKJ 3">11 TKJ 3</option>
+          <option value="12 TKJ 1">12 TKJ 1</option>
+          <option value="12 TKJ 2">12 TKJ 2</option>
+          <option value="12 TKJ 3">12 TKJ 3</option>
+          <option value="10 TKRO 1">10 TKRO 1</option>
+          <option value="10 TKRO 2">10 TKRO 2</option>
+          <option value="10 TKRO 3">10 TKRO 3</option>
+          <option value="11 TKRO 1">11 TKRO 1</option>
+          <option value="11 TKRO 2">11 TKRO 2</option>
+          <option value="11 TKRO 3">11 TKRO 3</option>
+          <option value="12 TKRO 1">12 TKRO 1</option>
+          <option value="12 TKRO 2">12 TKRO 2</option>
+          <option value="12 TKRO 3">12 TKRO 3</option>
+          <option value="10 Kuliner 1">10 Kuliner 1</option>
+          <option value="10 Kuliner 2">10 Kuliner 2</option>
+          <option value="10 Kuliner 3">10 Kuliner 3</option>
+          <option value="11 Kuliner 1">11 Kuliner 1</option>
+          <option value="11 Kuliner 2">11 Kuliner 2</option>
+          <option value="11 Kuliner 3">11 Kuliner 3</option>
+          <option value="12 Kuliner 1">12 Kuliner 1</option>
+          <option value="12 Kuliner 2">12 Kuliner 2</option>
+          <option value="12 Kuliner 3">12 Kuliner 3</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <button id="exportBtn" class="export">⬇️ Export .CSV</button>
+        <button id="clearBtn" class="danger">🗑️ Hapus Semua Data</button>
+      </div>
+    </div>
+
+    <h2>📋 Daftar Kehadiran</h2>
+    <table id="tabelAbsensi">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Kelas</th>
+          <th>Keterangan</th>
+          <th>Waktu</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <p id="pesan" class="pesan"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
